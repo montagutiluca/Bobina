@@ -71,7 +71,7 @@ Ricreare la collezione di prova (tre film e tre artisti) in `..\demo`:
 .venv\Scripts\python.exe ..\demo\crea.py
 ```
 
-Creare il pacchetto da installare, in `..\installazione`. Contiene solo il programma, senza film:
+Creare il pacchetto da installare, in `..\installazione`. Contiene solo il programma, senza film, e aggiorna `..\LICENZE-TERZE-PARTI.txt` con le licenze delle librerie:
 
 ```powershell
 .venv\Scripts\python.exe installazione\crea.py

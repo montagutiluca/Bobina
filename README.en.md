@@ -46,9 +46,13 @@ The [full guide](docs/GUIDE.en.md) covers every page with screenshots.
 
 Python 3.13, pywebview (WebView2) and SQLite; the interface is plain HTML, CSS and JavaScript with no build step. Structure and commands are in [app/LEGGIMI.md](app/LEGGIMI.md) (in Italian).
 
-## Credits
+## Licence and credits
+
+Bobina is released under the [MIT licence](LICENSE). Components by other authors keep their own: they are listed in [LICENZE-TERZE-PARTI.txt](LICENZE-TERZE-PARTI.txt).
 
 - Data and images from TMDb. This product uses the TMDB API but is not endorsed or certified by TMDB.
+- [Lucide](https://lucide.dev) icons, ISC licence.
 - [Atkinson Hyperlegible](app/ui/assets/font/OFL-LICENSE.txt) typeface, SIL Open Font License.
 - `.7z` files are read and written with [py7zr](https://github.com/miurahr/py7zr), LGPL 2.1.
 - Posters and portraits in the sample collection are original drawings made for this project.
+- The logo is animated with [Remotion](https://www.remotion.dev), which has its own licence: you only need it to render the animation again.

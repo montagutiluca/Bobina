@@ -14,6 +14,7 @@ QUI = Path(__file__).resolve().parent
 APP = QUI.parent
 sys.path.insert(0, str(APP))
 from bobina import __version__  # noqa: E402
+import licenze  # noqa: E402
 
 FILE = ("Installa Bobina.cmd", "installa.ps1", "disinstalla.ps1", "LEGGIMI.txt")
 
@@ -29,6 +30,9 @@ def main() -> None:
                         "--distpath", str(t / "dist"), "--workpath", str(t / "build"), str(QUI / "bobina.spec")], check=True)
         shutil.rmtree(a.dest / "Bobina", ignore_errors=True)
         shutil.copytree(t / "dist" / "Bobina", a.dest / "Bobina")
+        # nella cartella del programma, così restano anche dopo l'installazione
+        shutil.copy2(APP.parent / "LICENSE", a.dest / "Bobina" / "LICENSE.txt")
+        shutil.copy2(licenze.crea(), a.dest / "Bobina")
         for f in FILE:
             shutil.copy2(QUI / f, a.dest)
     nome = f"Bobina-{__version__}-installazione"

@@ -46,9 +46,13 @@ La [guida completa](docs/GUIDA.md) spiega ogni pagina con le schermate.
 
 Python 3.13, pywebview (WebView2) e SQLite; interfaccia in HTML, CSS e JavaScript senza build. Struttura e comandi sono in [app/LEGGIMI.md](app/LEGGIMI.md).
 
-## Crediti
+## Licenza e crediti
+
+Bobina è distribuita con [licenza MIT](LICENSE). I componenti di altri autori mantengono la loro: sono elencati in [LICENZE-TERZE-PARTI.txt](LICENZE-TERZE-PARTI.txt).
 
 - Dati e immagini da TMDb. Questo prodotto usa le API di TMDb, ma non è approvato né certificato da TMDb.
+- Icone [Lucide](https://lucide.dev), licenza ISC.
 - Carattere [Atkinson Hyperlegible](app/ui/assets/font/OFL-LICENSE.txt), licenza SIL Open Font License.
 - I file `.7z` sono letti e scritti con [py7zr](https://github.com/miurahr/py7zr), licenza LGPL 2.1.
 - Locandine e ritratti della collezione di prova sono disegni originali del progetto.
+- Il logo è animato con [Remotion](https://www.remotion.dev), che ha una licenza propria: serve solo a chi vuole rigenerare l'animazione.

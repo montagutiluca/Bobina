@@ -2,6 +2,8 @@
 name = "bobina"
 version = "1.0.0"
 description = "Catalogo di film e serie TV di casa (erede di PerCiGal 2)"
+license = "MIT"
+authors = [{ name = "Luca Montaguti" }]
 requires-python = ">=3.13"
 dependencies = [
     "pywebview>=6.2",

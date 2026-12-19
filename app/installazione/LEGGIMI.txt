@@ -1,0 +1,23 @@
+INSTALLARE BOBINA
+
+1. Estrai tutta la cartella dal file .zip (clic destro > Estrai tutto).
+2. Fai doppio clic su "Installa Bobina.cmd". Non servono permessi di amministratore.
+   Se Windows mostra un avviso blu, scegli "Ulteriori informazioni" e poi "Esegui comunque":
+   compare perche' il programma non ha una firma digitale a pagamento.
+3. Bobina si apre da sola, vuota. Da quel momento si apre dall'icona sul desktop.
+
+Per aggiornare il programma ripeti l'installazione con la versione nuova: la collezione
+in Documenti\Bobina non viene toccata.
+Per toglierlo: Pannello di controllo > Programmi e funzionalita' > Bobina > Disinstalla.
+
+
+INSTALLING BOBINA
+
+1. Extract the whole folder from the .zip file (right click > Extract all).
+2. Double-click "Installa Bobina.cmd". No administrator rights are needed.
+   If Windows shows a blue warning, choose "More info" and then "Run anyway":
+   it appears because the program has no paid digital signature.
+3. Bobina opens by itself, empty. From then on, open it from the desktop icon.
+
+To update, install the new version the same way: your collection in Documents\Bobina is left alone.
+To remove it: Control Panel > Programs and Features > Bobina > Uninstall.

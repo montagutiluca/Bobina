@@ -1,0 +1,65 @@
+"""Le funzioni principali, sulla collezione di prova."""
+import urllib.request
+
+import pytest
+from openpyxl import load_workbook
+
+import crea as demo
+import finto_tmdb
+
+
+def test_tre_film_e_tre_artisti(prova):
+    info = prova.info()
+    assert (info["conteggi"]["film"], info["conteggi"]["persona"], info["immagini"]) == (3, 3, 6)
+    assert info["supporti_per_tipo"] == {"DVD": 2, "Blu-ray": 1} and prova.posizione_suggerita() == "004"
+    for f in prova.elenco_film():
+        s = prova.scheda_film(f["id"])
+        atteso = next(x for x in demo.FILM if x["titolo"] == s["titolo"])
+        assert all(s[k] == atteso[k] for k in ("anno", "genere", "trama", "voto"))
+        assert [r["nome"] for r in s["regia"]] == [r["nome"] for r in s["cast"]]
+    for p in prova.elenco_persone():
+        s = prova.scheda_persona(p["id"])
+        assert (p["film"], p["regia"], p["attore"]) == (1, True, True) and s["foto"] and s["filmografia"]
+
+
+def test_la_collezione_pubblicata_si_importa(nuova):
+    a = nuova()
+    a._chiedi_copia = lambda: str(demo.DEST)
+    assert a.ripristina_da_file() == {"ok": True}
+    assert {f["titolo"] for f in a.elenco_film()} == {f["titolo"] for f in demo.FILM}
+    assert len(a.elenco_persone()) == 3 and not a.info()["chiave_tmdb"]
+
+
+def test_immagini_e_miniature(prova):
+    base, film = prova.info()["url_immagini"], prova.elenco_film()[0]
+    grande = urllib.request.urlopen(base + film["locandina"]).read()
+    piccola = urllib.request.urlopen(base + film["locandina"] + "?w=120").read()
+    assert grande[:2] == piccola[:2] == b"\xff\xd8" and len(piccola) < len(grande)
+    with pytest.raises(urllib.error.HTTPError):
+        urllib.request.urlopen(base + "../bobina.sqlite")
+
+
+def test_modifica_ed_eliminazione(prova):
+    f = prova.elenco_film()[0]
+    assert prova.salva_film(f["id"], {"voto": 7, "note": " Da rivedere "})["ok"]
+    s = prova.scheda_film(f["id"])
+    assert (s["voto"], s["note"]) == (7, "Da rivedere") and s["cast"]
+    assert list(prova.salva_film(None, {"titolo": " "})["errori"]) == ["titolo"]
+    assert prova.elimina_film(f["id"]) and prova.scheda_film(f["id"]) is None
+    assert any(c["motivo"] == "prima-di-eliminare" for c in prova.copie_di_sicurezza())
+
+
+def test_aggiunta_da_tmdb(prova):
+    assert prova.cerca_tmdb("città")["chiave"] is True                  # manca la chiave
+    assert prova.imposta_chiave_tmdb(finto_tmdb.CHIAVE)["ok"]
+    r, = prova.cerca_tmdb("città")["dati"]
+    esito = prova.salva_film(None, prova.film_tmdb(r["tmdb_id"])["dati"])
+    assert esito["ok"] and prova.scheda_film(esito["id"])["locandina"]
+    assert finto_tmdb.CHIAVE not in str(prova.info())
+
+
+def test_excel(prova, tmp_path):
+    prova._chiedi_file = lambda nome: str(tmp_path / "film.xlsx")
+    assert prova.esporta_excel()["ok"]
+    righe = list(load_workbook(tmp_path / "film.xlsx")["Film"].values)
+    assert len(righe) == 4

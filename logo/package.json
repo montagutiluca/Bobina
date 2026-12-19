@@ -1,0 +1,16 @@
+{
+  "name": "bobina-logo",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:webm": "remotion render src/index.ts LogoLoop out/logo-loop.webm --codec vp9 --pixel-format yuva420p --image-format png --overwrite",
+    "render:png": "remotion still src/index.ts LogoLoop out/logo.png --frame 0 --image-format png --overwrite",
+    "render:icona": "remotion still src/index.ts LogoLoop out/logo-1024.png --frame 0 --scale 4 --image-format png --overwrite"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  }
+}

@@ -1,0 +1,86 @@
+/* Bobina: token di design (vedi docs/PROGETTO.md §5). Nessun colore fuori da questo file. */
+
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap;
+  src: url("../assets/font/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap;
+  src: url("../assets/font/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+  src: url("../assets/font/atkinson-hyperlegible-latin-ext-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+  src: url("../assets/font/atkinson-hyperlegible-latin-ext-700-normal.woff2") format("woff2"); }
+
+/* Tema scuro (predefinito) */
+:root {
+  --bg: #121316;
+  --bg-top: #1A1C20;
+  --surface: #1C1E22;
+  --surface-2: #26292E;
+  --text: #F3F1EC;
+  --text-2: #BDB7AC;
+  --accent: #E8B04B;
+  --on-accent: #1A1206;
+  --ok: #4CC17A;
+  --danger: #FF6B6B;
+  --ring: #FFD27A;
+  --line: #34373E;
+  --field: #6B707A;
+  --placeholder: #9A958C;
+  --star-empty: #5B5F68;
+  --sidebar-bg: rgba(12,13,15,.75);
+  --accent-tint: rgba(232,176,75,.14);
+  --accent-border: rgba(232,176,75,.40);
+  --accent-glow: rgba(232,176,75,.18);
+  --dove-bg: linear-gradient(135deg, rgba(232,176,75,.2), rgba(232,176,75,.07));
+  --hero-overlay: linear-gradient(90deg, rgba(18,19,22,.55), rgba(18,19,22,.92) 55%);
+  --hero-blur-opacity: .28;
+  --shadow: 0 8px 22px rgba(0,0,0,.45);
+  --shadow-hover: 0 14px 30px rgba(0,0,0,.55);
+  --shadow-big: 0 18px 40px rgba(0,0,0,.6);
+  --it-green: #009246; --it-white: #F4F5F0; --it-red: #CE2B37;
+
+  /* carta: uguale nei due temi */
+  --carta: #FFFFFF; --inchiostro: #000000; --inchiostro-2: #444444; --riga-carta: #BBBBBB; --fascia-carta: #EEEEEE;
+
+  --radius: 14px;
+  --font: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --cover-min: 10.5rem;
+  font-size: 112.5%; /* 18 px */
+  color-scheme: dark;
+}
+
+/* Tema chiaro: complementari della palette scura (oro 39° → blu 218°, grafite → carta calda 43°).
+   Verde e rosso restano tali perché indicano esito ed errore. */
+html[data-tema="chiaro"] {
+  --bg: #F6F3EC;
+  --bg-top: #FBF9F4;
+  --surface: #FFFDF8;
+  --surface-2: #EEE8DC;
+  --text: #1B2232;
+  --text-2: #4A5468;
+  --accent: #1F5BC4;
+  --on-accent: #FFFFFF;
+  --ok: #1E7A46;
+  --danger: #C2312F;
+  --ring: #0B3FA8;
+  --line: #DDD6C8;
+  --field: #7A8090;
+  --placeholder: #6B7280;
+  --star-empty: #C9C2B4;
+  --sidebar-bg: rgba(255,253,248,.85);
+  --accent-tint: #E3EBF8;
+  --accent-border: rgba(31,91,196,.45);
+  --accent-glow: rgba(31,91,196,.22);
+  --dove-bg: linear-gradient(135deg, #E3EBF8, #F1F5FC);
+  --hero-overlay: linear-gradient(90deg, rgba(246,243,236,.55), rgba(255,253,248,.94) 55%);
+  --hero-blur-opacity: .35;
+  --shadow: 0 6px 16px rgba(27,34,50,.16);
+  --shadow-hover: 0 12px 26px rgba(27,34,50,.22);
+  --shadow-big: 0 16px 34px rgba(27,34,50,.25);
+  color-scheme: light;
+}
+
+html[data-testo="grande"] { font-size: 129.4%; }
+html[data-testo="molto"]  { font-size: 146.25%; }
+html[data-copertine="piccole"] { --cover-min: 5.4rem; }

@@ -1,4 +1,4 @@
-"""Crea l'installatore: cartella ..\\installazione e Bobina-<versione>-installazione.zip. Contiene solo il programma, senza film.
+"""Crea in ..\\installazione i pacchetti Bobina-<versione>-installazione.zip e -aggiornamento.zip. Solo il programma, senza film.
 
     .venv\\Scripts\\python.exe installazione\\crea.py [--dest ..\\installazione]
 """
@@ -16,7 +16,11 @@ sys.path.insert(0, str(APP))
 from bobina import __version__  # noqa: E402
 import licenze  # noqa: E402
 
-FILE = ("Installa Bobina.cmd", "installa.ps1", "disinstalla.ps1", "LEGGIMI.txt")
+COMUNI = {f: f for f in ("installa.ps1", "disinstalla.ps1")}
+PACCHETTI = {      # {nome nel pacchetto: file di questa cartella}
+    "installazione": {"Installa Bobina.cmd": "Installa Bobina.cmd", "LEGGIMI.txt": "LEGGIMI.txt", **COMUNI},
+    "aggiornamento": {"Aggiorna Bobina.cmd": "Aggiorna Bobina.cmd", "LEGGIMI.txt": "LEGGIMI-aggiornamento.txt", **COMUNI},
+}
 
 
 def main() -> None:
@@ -33,12 +37,14 @@ def main() -> None:
         # nella cartella del programma, così restano anche dopo l'installazione
         shutil.copy2(APP.parent / "LICENSE", a.dest / "Bobina" / "LICENSE.txt")
         shutil.copy2(licenze.crea(), a.dest / "Bobina")
-        for f in FILE:
-            shutil.copy2(QUI / f, a.dest)
-    nome = f"Bobina-{__version__}-installazione"
-    with zipfile.ZipFile(a.dest / f"{nome}.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for f in [a.dest / x for x in FILE] + sorted(x for x in (a.dest / "Bobina").rglob("*") if x.is_file()):
-            z.write(f, f"{nome}/{f.relative_to(a.dest).as_posix()}")
+    programma = sorted(x for x in (a.dest / "Bobina").rglob("*") if x.is_file())
+    for tipo, file in PACCHETTI.items():
+        nome = f"Bobina-{__version__}-{tipo}"
+        with zipfile.ZipFile(a.dest / f"{nome}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            for dentro, sorgente in file.items():
+                z.write(QUI / sorgente, f"{nome}/{dentro}")
+            for f in programma:
+                z.write(f, f"{nome}/{f.relative_to(a.dest).as_posix()}")
     print("Pronta:", a.dest.resolve())
 
 

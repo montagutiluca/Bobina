@@ -4,7 +4,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-VERSIONE_SCHEMA = 3
+VERSIONE_SCHEMA = 4
 
 SCHEMA = """
 CREATE TABLE meta (
@@ -123,6 +123,7 @@ CREATE TABLE persona (
     nome          TEXT NOT NULL,
     data_nascita  TEXT,               -- testo libero ("23 gennaio 1898")
     luogo_nascita TEXT,
+    data_morte    TEXT,               -- testo libero come la nascita; vuota se la persona è viva o non si sa
     biografia     TEXT,
     foto          TEXT,
     tmdb_id       INTEGER,

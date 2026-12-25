@@ -197,7 +197,8 @@ class Tmdb:
                 return {x["id"] for x in c.get("cast", []) + c.get("crew", [])}
             if tmdb_id or lavori("movie_credits") & film or lavori("tv_credits") & serie:
                 return {"tmdb_id": d["id"], "data_nascita": _data_italiana(d.get("birthday")),
-                        "luogo_nascita": d.get("place_of_birth") or None, "biografia": d.get("biography") or None,
+                        "luogo_nascita": d.get("place_of_birth") or None,
+                        "data_morte": _data_italiana(d.get("deathday")), "biografia": d.get("biography") or None,
                         "filmografia": _filmografia(d), **self._foto(d)}
         return None
 

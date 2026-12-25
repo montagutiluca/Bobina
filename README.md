@@ -15,7 +15,7 @@ Il catalogo dei film e delle serie TV di casa, per Windows 11. Dice che cosa hai
 - **Film e serie TV** con locandina, trama, cast, stagioni ed episodi, e la posizione del disco in evidenza.
 - **Ricerca** per titolo, attore, regista o posizione, con filtri per genere e tipo di disco.
 - **Aggiunta guidata in tre passi**: i dati arrivano da [TMDb](https://www.themoviedb.org), oppure si scrivono a mano.
-- **Attori e registi** con foto, biografia, filmografia e i titoli che hai in collezione.
+- **Attori e registi** con foto, date di nascita e di morte, biografia, filmografia e i titoli che hai in collezione.
 - **Voto personale** da 1 a 10.
 - **Stampa** dell'elenco, anche in ordine di scaffale, ed **esportazione in Excel**.
 - **Copie di sicurezza** automatiche, e tutta la collezione in un solo file `.7z` da esportare e importare.
@@ -30,9 +30,11 @@ I dati restano sul tuo computer. L'interfaccia è in italiano.
 
 ## Installazione
 
-1. Scarica `Bobina-1.0.0-installazione.zip` dalla pagina [Releases](../../releases) ed estrai tutta la cartella.
+1. Scarica `Bobina-1.1.0-installazione.zip` dalla pagina [Releases](../../releases) ed estrai tutta la cartella.
 2. Fai doppio clic su **Installa Bobina.cmd**. Non servono permessi di amministratore.
 3. Bobina si apre vuota: scegli «Comincia una collezione nuova» o «Importa una collezione».
+
+**Hai già Bobina?** Scarica `Bobina-1.1.0-aggiornamento.zip` e fai doppio clic su **Aggiorna Bobina.cmd**: la collezione resta com'è.
 
 Per vederla già piena, importa la [collezione di prova](demo/Collezione%20di%20prova.7z): tre film di pubblico dominio e i loro tre autori.
 

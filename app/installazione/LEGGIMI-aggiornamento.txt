@@ -1,0 +1,26 @@
+AGGIORNARE BOBINA
+
+Serve a chi ha gia' Bobina sul computer. La collezione in Documenti\Bobina non viene toccata.
+
+1. Chiudi Bobina.
+2. Estrai tutta la cartella dal file .zip (clic destro > Estrai tutto).
+3. Fai doppio clic su "Aggiorna Bobina.cmd". Non servono permessi di amministratore.
+   Se Windows mostra un avviso blu, scegli "Ulteriori informazioni" e poi "Esegui comunque".
+4. Bobina si riapre da sola, con gli stessi film di prima.
+
+Alla prima apertura Bobina prepara l'archivio per la versione nuova: prima ne fa una copia di
+sicurezza, che si trova in Impostazioni > Copie automatiche.
+
+
+UPDATING BOBINA
+
+For computers that already have Bobina. Your collection in Documents\Bobina is left alone.
+
+1. Close Bobina.
+2. Extract the whole folder from the .zip file (right click > Extract all).
+3. Double-click "Aggiorna Bobina.cmd". No administrator rights are needed.
+   If Windows shows a blue warning, choose "More info" and then "Run anyway".
+4. Bobina reopens by itself, with the same films as before.
+
+The first time it opens, Bobina prepares the catalogue for the new version. It makes a backup
+first, listed under Impostazioni > Copie automatiche.

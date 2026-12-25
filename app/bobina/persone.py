@@ -12,7 +12,7 @@ from pathlib import Path
 from .archivio import (DatiNonValidi, _applica_immagine, _immagine, _inserisci, _testo, copia_di_sicurezza, nuovo_id)
 from .config import Percorsi
 
-TESTI = ("nome", "data_nascita", "luogo_nascita", "biografia")
+TESTI = ("nome", "data_nascita", "luogo_nascita", "data_morte", "biografia")
 
 
 def gruppi(db: sqlite3.Connection) -> list[dict]:

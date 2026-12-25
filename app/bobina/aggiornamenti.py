@@ -23,7 +23,12 @@ def _v3(db: sqlite3.Connection) -> None:
         db.execute(f"ALTER TABLE {tabella} ADD COLUMN {colonna}")
 
 
-PASSI = {2: _v2, 3: _v3}
+def _v4(db: sqlite3.Connection) -> None:
+    """Data di morte di attori e registi."""
+    db.execute("ALTER TABLE persona ADD COLUMN data_morte TEXT")
+
+
+PASSI = {2: _v2, 3: _v3, 4: _v4}
 
 
 def aggiorna_archivio(db: sqlite3.Connection, p: Percorsi) -> bool:

@@ -6,7 +6,7 @@ INSTALLARE BOBINA
    compare perche' il programma non ha una firma digitale a pagamento.
 3. Bobina si apre da sola, vuota. Da quel momento si apre dall'icona sul desktop.
 
-Per aggiornare il programma ripeti l'installazione con la versione nuova: la collezione
+Per aggiornare il programma usa il pacchetto di aggiornamento della versione nuova: la collezione
 in Documenti\Bobina non viene toccata.
 Per toglierlo: Pannello di controllo > Programmi e funzionalita' > Bobina > Disinstalla.
 Licenze: file LICENSE.txt e LICENZE-TERZE-PARTI.txt nella cartella Bobina.
@@ -20,6 +20,6 @@ INSTALLING BOBINA
    it appears because the program has no paid digital signature.
 3. Bobina opens by itself, empty. From then on, open it from the desktop icon.
 
-To update, install the new version the same way: your collection in Documents\Bobina is left alone.
+To update, use the update package of the new version: your collection in Documents\Bobina is left alone.
 To remove it: Control Panel > Programs and Features > Bobina > Uninstall.
 Licences: LICENSE.txt and LICENZE-TERZE-PARTI.txt in the Bobina folder.

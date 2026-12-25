@@ -21,7 +21,7 @@
 
 Serve Windows 11.
 
-1. Scarica `Bobina-1.0.0-installazione.zip` dalla pagina [Releases](../../../releases).
+1. Scarica `Bobina-1.1.0-installazione.zip` dalla pagina [Releases](../../../releases).
 2. Fai clic con il pulsante destro sul file e scegli **Estrai tutto**.
 3. Nella cartella estratta fai doppio clic su **Installa Bobina.cmd**.
 
@@ -118,11 +118,11 @@ Qui ci sono le persone dei tuoi film. Puoi cercarle per nome e mostrare solo gli
 
 ![La scheda di un attore](img/scheda-attore.png)
 
-Nella scheda vedi i dati personali, i titoli che hai in collezione, la biografia e la filmografia. **Aggiorna da TMDb** scarica i dati della persona; **Modifica** serve a correggerli a mano.
+Nella scheda vedi le date di nascita e di morte, il luogo di nascita, i titoli che hai in collezione, la biografia e la filmografia. **Aggiorna da TMDb** scarica i dati della persona; **Modifica** serve a correggerli a mano.
 
 ### Aggiornare tutte le persone insieme
 
-**Aggiorna tutti da TMDb** scarica foto, data di nascita e filmografia di tutti.
+**Aggiorna tutti da TMDb** scarica foto, date di nascita e di morte e filmografia di tutti.
 
 ![La finestra dell'aggiornamento](img/aggiorna-tutti.png)
 
@@ -178,7 +178,13 @@ Bobina ricorda queste scelte, e anche la posizione e la grandezza della finestra
 
 ## Aggiornare o togliere Bobina
 
-**Aggiornare**: chiudi Bobina e installa la versione nuova come la prima volta. La collezione non viene toccata.
+**Aggiornare**:
+
+1. Chiudi Bobina.
+2. Scarica dalla pagina [Releases](../../../releases) il file che finisce con `-aggiornamento.zip`, per esempio `Bobina-1.1.0-aggiornamento.zip`, ed estrai tutta la cartella.
+3. Fai doppio clic su **Aggiorna Bobina.cmd**.
+
+Il pacchetto contiene solo il programma e non tocca la collezione. Se serve, alla prima apertura Bobina prepara l'archivio per la versione nuova, dopo averne fatto una copia di sicurezza.
 
 **Togliere**: apri **Pannello di controllo → Programmi e funzionalità**, scegli **Bobina** e premi **Disinstalla**. La collezione resta in `Documenti\Bobina`: se reinstalli, la ritrovi. Per eliminare anche quella, cancella la cartella.
 

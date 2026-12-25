@@ -37,7 +37,7 @@ In dialogs, **Annulla** means cancel.
 
 You need Windows 11.
 
-1. Download `Bobina-1.0.0-installazione.zip` from the [Releases](../../../releases) page.
+1. Download `Bobina-1.1.0-installazione.zip` from the [Releases](../../../releases) page.
 2. Right-click the file and choose **Extract all**.
 3. In the extracted folder, double-click **Installa Bobina.cmd**.
 
@@ -136,15 +136,15 @@ This page lists the people in your films. You can search by name and show only a
 
 ![An actor's page](img/scheda-attore.png)
 
-A person's page shows personal details, the titles you own, the biography and the filmography. **Aggiorna da TMDb** (update from TMDb) downloads that person's details; **Modifica** lets you correct them by hand.
+A person's page shows the dates of birth and death (**Data di nascita**, **Data di morte**), the place of birth, the titles you own, the biography and the filmography. **Aggiorna da TMDb** (update from TMDb) downloads that person's details; **Modifica** lets you correct them by hand.
 
 ### Updating everyone at once
 
-**Aggiorna tutti da TMDb** (update all from TMDb) downloads everyone's photo, date of birth and filmography.
+**Aggiorna tutti da TMDb** (update all from TMDb) downloads everyone's photo, dates of birth and death, and filmography.
 
 ![The update window](img/aggiorna-tutti.png)
 
-Untick **Foto** (photo), **Data di nascita** (date of birth) or **Filmografia** (filmography) if you don't need it. **Tieni i miei** (keep mine) only fills in what is missing; **Sostituiscili con quelli di TMDb** (replace them with TMDb's) also changes what you already have. Start with **Avvia l'aggiornamento**. You can keep using Bobina meanwhile, and undo everything at the end.
+Untick **Foto** (photo), **Data di nascita** (date of birth), **Data di morte** (date of death) or **Filmografia** (filmography) if you don't need it. **Tieni i miei** (keep mine) only fills in what is missing; **Sostituiscili con quelli di TMDb** (replace them with TMDb's) also changes what you already have. Start with **Avvia l'aggiornamento**. You can keep using Bobina meanwhile, and undo everything at the end.
 
 ## Printing and exporting to Excel
 
@@ -198,7 +198,13 @@ Bobina remembers these choices, along with the size and position of its window.
 
 ## Updating or removing Bobina
 
-**Updating**: close Bobina and install the new version as you did the first time. Your collection is left alone.
+**Updating**:
+
+1. Close Bobina.
+2. From the [Releases](../../../releases) page download the file ending in `-aggiornamento.zip` (update), for example `Bobina-1.1.0-aggiornamento.zip`, and extract the whole folder.
+3. Double-click **Aggiorna Bobina.cmd**.
+
+The package contains only the program and leaves your collection alone. If needed, Bobina prepares the catalogue for the new version the first time it opens, after making a backup.
 
 **Removing**: open **Control Panel → Programs and Features**, choose **Bobina** and press **Uninstall**. The collection stays in `Documents\Bobina`, and you will find it again if you reinstall. To delete that too, delete the folder.
 

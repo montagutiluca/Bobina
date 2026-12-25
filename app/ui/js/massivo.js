@@ -3,7 +3,7 @@
 import { chiama } from './ponte.js';
 import { $, $$, esc, icona, num, stato, messaggio, conferma, vaiA } from './comune.js';
 
-const CAMPI = [['foto', 'Foto'], ['data_nascita', 'Data di nascita'], ['filmografia', 'Filmografia']];
+const CAMPI = [['foto', 'Foto'], ['data_nascita', 'Data di nascita'], ['data_morte', 'Data di morte'], ['filmografia', 'Filmografia']];
 const OGNI = 700;        // millisecondi fra una lettura e l'altra
 
 let lavoro = null;       // ultimo stato ricevuto
@@ -19,6 +19,7 @@ export async function scegliDati() {
   d.className = 'dialogo massivo';
   d.setAttribute('aria-labelledby', 'tMassivo');
   const manca = (k) => (k === 'filmografia' ? 'l\'elenco salvato viene sostituito con quello di oggi'
+    : k === 'data_morte' ? 'solo per chi è scomparso'
     : c[k] ? `manca a ${num(c[k])} ${c[k] === 1 ? 'persona' : 'persone'}` : 'ce l\'hanno già tutti');
   d.innerHTML = stato.info.chiave_tmdb ? `
     <form novalidate>
@@ -27,7 +28,7 @@ export async function scegliDati() {
       <fieldset aria-describedby="eMassivo"><legend>Che cosa aggiornare</legend>
         ${CAMPI.map(([k, t]) => `<label class="scelta"><input type="checkbox" name="campo" value="${k}" checked><span><strong>${t}</strong><small>${manca(k)}</small></span></label>`).join('')}
         <div class="errore" id="eMassivo" role="alert"></div></fieldset>
-      <fieldset id="comeMassivo"><legend>Se foto o data di nascita ci sono già</legend>
+      <fieldset id="comeMassivo"><legend>Se foto o date ci sono già</legend>
         <label class="scelta"><input type="radio" name="come" value="" checked><span><strong>Tieni i miei</strong><small>aggiunge solo quello che manca</small></span></label>
         <label class="scelta"><input type="radio" name="come" value="1"><span><strong>Sostituiscili con quelli di TMDb</strong><small>ci mette di più</small></span></label></fieldset>
       <p class="nota-copia">${icona('check')}<span>Prima viene fatta una copia di sicurezza, e alla fine potrai annullare tutto.</span></p>

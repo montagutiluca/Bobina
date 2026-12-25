@@ -1,4 +1,4 @@
-"""Aggiornamento da TMDb di tutte le persone insieme: foto, data di nascita e filmografia.
+"""Aggiornamento da TMDb di tutte le persone insieme: foto, date di nascita e di morte, filmografia.
 
 Il luogo di nascita non c'è apposta: TMDb lo scrive in inglese.
 
@@ -20,7 +20,8 @@ from .archivio import _scrivi_immagine, copia_di_sicurezza
 from .config import Percorsi
 from .tmdb import ErroreTmdb, Tmdb
 
-SINGOLI = ("foto", "data_nascita")
+DATE = ("data_nascita", "data_morte")
+SINGOLI = ("foto", *DATE)
 CAMPI = (*SINGOLI, "filmografia")
 INSIEME = 6          # richieste contemporanee
 ERRORI_DI_FILA = 8   # poi si smette: la connessione non c'è
@@ -35,14 +36,14 @@ def _ridotto(testo: str | None) -> list[str]:
 def _valori(db: sqlite3.Connection, g: dict) -> dict:
     """I dati attuali, letti come nella scheda: prima la scheda principale, poi le sue doppie."""
     segni = ",".join("?" * len(g["ids"]))
-    righe = db.execute(f"SELECT id, foto, data_nascita FROM persona WHERE id IN ({segni})", g["ids"]).fetchall()
+    righe = db.execute(f"SELECT id, {', '.join(SINGOLI)} FROM persona WHERE id IN ({segni})", g["ids"]).fetchall()
     righe.sort(key=lambda r: r["id"] != g["id"])
     return {k: next((r[k] for r in righe if r[k]), None) for k in SINGOLI}
 
 
 def mancanti(db: sqlite3.Connection) -> dict:
     """Quante persone ci sono e a quante manca ogni dato."""
-    per_id = {r["id"]: r for r in db.execute("SELECT id, foto, data_nascita FROM persona")}
+    per_id = {r["id"]: r for r in db.execute(f"SELECT id, {', '.join(SINGOLI)} FROM persona")}
     gruppi = [g for g in persone.gruppi(db) if g["id"]]
     return {"totale": len(gruppi)} | {
         k: sum(not any(per_id[i][k] for i in g["ids"]) for g in gruppi) for k in SINGOLI}
@@ -193,9 +194,8 @@ class AggiornaPersone:
         if riga is None:
             return []
         attuale = _valori(db, g)      # riletti: nel frattempo la scheda può essere stata modificata a mano
-        nuovi, data = {}, t["data_nascita"]
-        if data and self._da_prendere("data_nascita", attuale) and _ridotto(data) != _ridotto(attuale["data_nascita"]):
-            nuovi["data_nascita"] = data
+        nuovi = {c: t[c] for c in DATE
+                 if t[c] and self._da_prendere(c, attuale) and _ridotto(t[c]) != _ridotto(attuale[c])}
         film = None
         if "filmografia" in self._campi and t["filmografia"]:
             segni = ",".join("?" * len(g["ids"]))

@@ -59,14 +59,17 @@ STAGIONI = {
 }
 PERSONE = {31: {"id": 31, "name": "Tom Hanks", "birthday": "1956-07-09", "place_of_birth": "Concord, California, USA",
                 "biography": "Una biografia.", "profile_path": "/foto1.jpg",
-                "gender": 2,
+                "gender": 2, "deathday": None,
                 "movie_credits": {"cast": [
                     {"id": 900001, "title": "La città sommersa", "release_date": "2021-03-05", "genre_ids": [14]},
                     {"id": 900005, "title": "Dietro le quinte", "release_date": "2022-01-01", "genre_ids": [99]},
                     {"id": 900006, "title": "Senza data", "release_date": ""},
                     {"id": 900008, "title": "Non ancora uscito", "release_date": "2999-01-01"}],
                     "crew": [{"id": 900001, "title": "La città sommersa", "release_date": "2021-03-05", "job": "Director"},
-                             {"id": 900007, "title": "Solo prodotto", "release_date": "2020-01-01", "job": "Producer"}]}, "tv_credits": {"cast": [], "crew": []}}}
+                             {"id": 900007, "title": "Solo prodotto", "release_date": "2020-01-01", "job": "Producer"}]}, "tv_credits": {"cast": [], "crew": []}},
+           32: {"id": 32, "name": "Buster Keaton", "birthday": "1895-10-04", "place_of_birth": "Piqua, Kansas, USA",
+                "deathday": "1966-02-01", "biography": "", "profile_path": None, "gender": 2,
+                "movie_credits": {"cast": [], "crew": []}, "tv_credits": {"cast": [], "crew": []}}}
 
 
 class Gestore(BaseHTTPRequestHandler):

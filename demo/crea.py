@@ -45,18 +45,18 @@ FILM = [
 
 ARTISTI = {
     "Georges Méliès": {
-        "data_nascita": "8 dicembre 1861", "luogo_nascita": "Parigi, Francia", "disegno": "georges-melies",
+        "data_nascita": "8 dicembre 1861", "luogo_nascita": "Parigi, Francia", "data_morte": "21 gennaio 1938", "disegno": "georges-melies",
         "biografia": "Illusionista e padrone di un teatro di Parigi, fu tra i primi a usare il cinema per raccontare storie"
                      " fantastiche, con trucchi di scena, sovrimpressioni e pellicole colorate a mano.",
         "filmografia": [("Cendrillon", "1899"), ("Viaggio nella Luna", "1902"), ("Viaggio attraverso l'impossibile", "1904")]},
     "Charlie Chaplin": {
-        "data_nascita": "16 aprile 1889", "luogo_nascita": "Londra, Regno Unito", "disegno": "charlie-chaplin",
+        "data_nascita": "16 aprile 1889", "luogo_nascita": "Londra, Regno Unito", "data_morte": "25 dicembre 1977", "disegno": "charlie-chaplin",
         "biografia": "Attore, regista e musicista, creò il personaggio del vagabondo con bombetta e bastone, che portò"
                      " sullo schermo dal 1914 fino a «Tempi moderni».",
         "filmografia": [("Il monello", "1921"), ("La febbre dell'oro", "1925"), ("Luci della città", "1931"),
                         ("Tempi moderni", "1936"), ("Il grande dittatore", "1940")]},
     "Buster Keaton": {
-        "data_nascita": "4 ottobre 1895", "luogo_nascita": "Piqua, Kansas, USA", "disegno": "buster-keaton",
+        "data_nascita": "4 ottobre 1895", "luogo_nascita": "Piqua, Kansas, USA", "data_morte": "1 febbraio 1966", "disegno": "buster-keaton",
         "biografia": "Cresciuto negli spettacoli dei genitori, divenne celebre per il volto sempre impassibile e per le"
                      " acrobazie che eseguiva di persona, senza controfigure.",
         "filmografia": [("La palla n° 13", "1924"), ("Il navigatore", "1924"), ("Come vinsi la guerra", "1926"),
@@ -77,7 +77,7 @@ def riempi(api: Api) -> None:
         assert r["ok"], r
     for p in api.elenco_persone():
         a = ARTISTI[p["nome"]]
-        dati = {k: a[k] for k in ("data_nascita", "luogo_nascita", "biografia")}
+        dati = {k: a[k] for k in ("data_nascita", "luogo_nascita", "data_morte", "biografia")}
         dati["filmografia"] = [{"titolo": t, "anno": anno, "ruolo": "Attore - Regia"} for t, anno in a["filmografia"]]
         r = api.salva_persona(p["id"], p["nome"], dati | {"foto_nuova": immagine(a["disegno"])})
         assert r["ok"], r

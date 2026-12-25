@@ -89,7 +89,7 @@ export async function apriScheda({ id, nome }) {
       <div class="hero-in persona-hero">
         ${p.foto ? `<img class="locandina" src="${img(p.foto, 400)}" alt="Foto di ${esc(p.nome)}">` : `<div class="locandina vuota" role="img" aria-label="Nessuna foto">${icona('user')}</div>`}
         <div><h2>${esc(p.nome)}</h2>
-          <dl class="dl">${riga('Data di nascita', p.data_nascita)}${riga('Luogo di nascita', p.luogo_nascita)}${riga('In collezione', titoli({ film: p.film.length, serie: p.serie.length }))}</dl>
+          <dl class="dl">${riga('Data di nascita', p.data_nascita)}${riga('Luogo di nascita', p.luogo_nascita)}${riga('Data di morte', p.data_morte)}${riga('In collezione', titoli({ film: p.film.length, serie: p.serie.length }))}</dl>
           <div class="azioni"><button class="btn" id="modificaPersona">${icona('pencil')}Modifica</button>
             <button class="btn" id="aggiornaPersona">${icona('refresh')}Aggiorna da TMDb</button></div></div>
       </div>
@@ -114,7 +114,7 @@ export async function apriScheda({ id, nome }) {
 }
 
 /* ---------- Modifica ---------- */
-const CAMPI = [['nome', 'Nome'], ['data_nascita', 'Data di nascita'], ['luogo_nascita', 'Luogo di nascita'], ['biografia', 'Biografia']];
+const CAMPI = [['nome', 'Nome'], ['data_nascita', 'Data di nascita'], ['luogo_nascita', 'Luogo di nascita'], ['data_morte', 'Data di morte'], ['biografia', 'Biografia']];
 
 function modifica(p) {
   const d = document.createElement('dialog');

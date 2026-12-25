@@ -247,7 +247,7 @@ class Api:
     # --- persone: aggiornamento di tutte insieme --------------------------------------------
     def persone_da_completare(self) -> dict:
         if self._db is None:
-            return {"totale": 0, "foto": 0, "data_nascita": 0}
+            return {"totale": 0, "foto": 0, "data_nascita": 0, "data_morte": 0}
         with self._lock:
             return mancanti(self._db)
 

@@ -1,6 +1,6 @@
 [project]
 name = "bobina"
-version = "1.0.0"
+version = "1.1.0"
 description = "Catalogo di film e serie TV di casa (erede di PerCiGal 2)"
 license = "MIT"
 authors = [{ name = "Luca Montaguti" }]

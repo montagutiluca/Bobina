@@ -1,9 +1,10 @@
 ﻿# Installa Bobina per l'utente di Windows che lo avvia. Non servono i permessi di amministratore.
 # Installa solo il programma, senza film: una collezione già presente in Documenti\Bobina non viene toccata.
-# Rilanciarlo serve anche ad aggiornare Bobina.
+# Rilanciarlo serve anche ad aggiornare Bobina. Con -Aggiorna (pacchetto di aggiornamento) richiede che ci sia già.
 param(
   [string]$Programma = (Join-Path $env:LOCALAPPDATA 'Programs\Bobina'),
-  [switch]$SenzaAvvio
+  [switch]$SenzaAvvio,
+  [switch]$Aggiorna
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -12,10 +13,15 @@ $chiave = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Bobina'
 
 try {
   Write-Host ''
-  Write-Host '  Installazione di Bobina' -ForegroundColor Yellow
+  Write-Host $(if ($Aggiorna) { '  Aggiornamento di Bobina' } else { '  Installazione di Bobina' }) -ForegroundColor Yellow
   Write-Host ''
   if (-not [Environment]::Is64BitOperatingSystem) { throw 'Bobina richiede Windows a 64 bit.' }
   if (-not (Test-Path -LiteralPath "$qui\Bobina\Bobina.exe")) { throw 'Manca la cartella "Bobina" accanto a questo programma. Copia sul PC tutta la cartella di installazione, non solo questo file.' }
+  $versione = [version](Get-Item -LiteralPath "$qui\Bobina\Bobina.exe").VersionInfo.ProductVersion
+  if (Test-Path -LiteralPath "$Programma\Bobina.exe") {
+    $presente = [version](Get-Item -LiteralPath "$Programma\Bobina.exe").VersionInfo.ProductVersion
+    if ($presente -gt $versione) { throw "Su questo PC c'è già una versione più recente ($presente)." }
+  } elseif ($Aggiorna) { throw 'Bobina non è installata su questo PC. Usa il pacchetto di installazione.' }
 
   $wv = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
   $trovato = foreach ($r in "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$wv", "HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$wv", "HKCU:\Software\Microsoft\EdgeUpdate\Clients\$wv") {
@@ -36,7 +42,8 @@ try {
   Copy-Item -LiteralPath "$qui\disinstalla.ps1" -Destination $nuova
   Get-ChildItem -LiteralPath $nuova -Recurse -File | Unblock-File
   if (Test-Path -LiteralPath $Programma) { Move-Item -LiteralPath $Programma -Destination $vecchia }
-  Move-Item -LiteralPath $nuova -Destination $Programma
+  try { Move-Item -LiteralPath $nuova -Destination $Programma }
+  catch { if (Test-Path -LiteralPath $vecchia) { Move-Item -LiteralPath $vecchia -Destination $Programma }; throw }   # torna quella di prima
   if (Test-Path -LiteralPath $vecchia) { Remove-Item -LiteralPath $vecchia -Recurse -Force }
 
   Write-Host '  2. Creo i collegamenti...'
@@ -58,10 +65,10 @@ try {
   Set-ItemProperty -Path $chiave -Name EstimatedSize -Value $kb -Type DWord
   if (-not $SenzaAvvio) { Start-Process -FilePath "$Programma\Bobina.exe" }
   Write-Host ''
-  Write-Host '  Fatto. Bobina si apre dall''icona sul desktop.' -ForegroundColor Green
-  Write-Host '  Per toglierla: Pannello di controllo > Programmi e funzionalità > Bobina.'
+  Write-Host $(if ($Aggiorna) { "  Fatto. Bobina è aggiornata alla versione $versione. La collezione non è stata toccata." } else { '  Fatto. Bobina si apre dall''icona sul desktop.' }) -ForegroundColor Green
+  if (-not $Aggiorna) { Write-Host '  Per toglierla: Pannello di controllo > Programmi e funzionalità > Bobina.' }
 } catch {
   Write-Host ''
-  Write-Host "  Installazione non riuscita: $($_.Exception.Message)" -ForegroundColor Red
+  Write-Host "  $(if ($Aggiorna) { 'Aggiornamento non riuscito' } else { 'Installazione non riuscita' }): $($_.Exception.Message)" -ForegroundColor Red
   exit 1
 }
